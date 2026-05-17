@@ -1,0 +1,7 @@
+{
+  "name": "One Team - متابعة المناديب",
+  "description": "تطبيق متابعة المناديب لشركة Pharma Art Co Ltd، يتيح تتبع الأنشطة والمهام اليومية.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

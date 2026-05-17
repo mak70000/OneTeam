@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Visit": {
+      "title": "Visit Registration",
+      "description": "A record of a visit by a salesman to a customer.",
+      "type": "object",
+      "properties": {
+        "salesmanId": { "type": "string", "description": "The unique ID of the salesman." },
+        "salesmanName": { "type": "string", "description": "The name of the salesman." },
+        "customerName": { "type": "string", "description": "The name of the customer/pharmacy." },
+        "responsibleName": { "type": "string", "description": "The name of the person responsible at the location." },
+        "responsiblePhone": { "type": "string", "description": "The phone number of the responsible person." },
+        "visitTime": { "type": "string", "format": "date-time", "description": "The time the visit was recorded." },
+        "latitude": { "type": "number", "description": "Latitude of the visit location." },
+        "longitude": { "type": "number", "description": "Longitude of the visit location." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." }
+      },
+      "required": ["salesmanId", "salesmanName", "customerName", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Details about a salesman.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Full name of the salesman." },
+        "email": { "type": "string", "description": "Email address." },
+        "photoURL": { "type": "string", "description": "Profile picture URL." }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/visits": {
+      "schema": "Visit",
+      "description": "Collection of all visits."
+    },
+    "/users": {
+      "schema": "UserProfile",
+      "description": "Salesman user profiles."
+    }
+  }
+}
